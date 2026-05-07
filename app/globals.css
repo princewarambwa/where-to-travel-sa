@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #fbf7f0;
+    --ink: #0e1a23;
+    --rule: rgba(14, 26, 35, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: #0e1a23;
+    color: #fbf7f0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .container-edge {
+    @apply mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .display-1 {
+    @apply font-serif text-5xl sm:text-7xl lg:text-[112px] leading-[0.95] tracking-tightest;
+  }
+
+  .display-2 {
+    @apply font-serif text-4xl sm:text-5xl lg:text-7xl leading-[1.02] tracking-tightest;
+  }
+
+  .display-3 {
+    @apply font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-tightest;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-mute;
+  }
+
+  .lead {
+    @apply text-lg sm:text-xl text-ink-soft leading-relaxed font-light;
+  }
+
+  .rule {
+    @apply h-px w-full bg-ink/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition hover:bg-atlantic-600 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-atlantic-500/20;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-medium text-ink transition hover:border-ink hover:bg-ink hover:text-cream;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-ink/70 transition hover:text-ink;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1 text-xs font-medium text-ink/80 transition;
+  }
+
+  .chip-active {
+    @apply border-ink bg-ink text-cream;
+  }
+
+  .card-hover {
+    @apply transition duration-500 ease-out hover:-translate-y-1;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: inherit;
+  background: #f3ead8;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid rgba(14, 26, 35, 0.12);
+  box-shadow: 0 20px 40px -12px rgba(14, 26, 35, 0.18);
+  padding: 4px;
+}
+.leaflet-popup-content {
+  margin: 12px 16px;
+  font-size: 14px;
+}
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(251, 247, 240, 0.85) !important;
+}
+
+/* Custom marker pin */
+.pin-marker {
+  background: #0e1a23;
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid #fbf7f0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbf7f0;
+}
+.pin-marker > span {
+  transform: rotate(45deg);
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Parallax scroll groove */
+.parallax-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .parallax-bg { background-attachment: scroll; }
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+/* Smooth section reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
